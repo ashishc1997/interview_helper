@@ -1,0 +1,21 @@
+# secrets
+.env
+
+# runtime data (candidate CVs, JDs, interview notes)
+data/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# node / frontend
+node_modules/
+frontend/dist/
+
+# editors / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

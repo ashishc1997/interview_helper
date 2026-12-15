@@ -1,0 +1,50 @@
+# Interview Helper configuration. Edit and restart the app to apply.
+
+llm:
+  primary:
+    provider: anthropic
+    # Swap to claude-sonnet-5-5 or claude-opus-5-5 if question quality is lacking.
+    model: claude-haiku-5-5
+    max_tokens: 32000
+    effort: medium            # low | medium | high
+    timeout_seconds: 240
+  fallback:
+    enabled: true
+    provider: groq
+    # Any Groq chat model that supports JSON mode. Check the Groq console for current models.
+    model: openai/gpt-oss-120b
+    max_tokens: 16000
+    timeout_seconds: 240
+
+generation:
+  min_questions: 12
+  max_questions: 15
+  cv_question_share: 0.6      # ~60% CV deep-dive, ~40% JD fundamentals
+  interview_minutes: 20
+  max_input_chars: 100000     # CV + JD combined; larger inputs are rejected, never truncated
+
+# USD per 1M tokens, used for the cost estimates in the LLM call log (data/llm_calls.jsonl).
+# Update these when prices change. Models missing here are logged with an unknown cost.
+pricing:
+  claude-haiku-5-5:
+    input_per_mtok: 0.10
+    output_per_mtok: 0.50
+    above_input_tokens: 100000      # Haiku 5.5 charges more for prompts above 100K tokens
+    input_per_mtok_above: 0.50
+    output_per_mtok_above: 2.50
+  claude-sonnet-5-5:
+    input_per_mtok: 2.00
+    output_per_mtok: 10.00
+  claude-opus-5-5:
+    input_per_mtok: 4.00
+    output_per_mtok: 20.00
+  # Groq free tier costs nothing. If you move to a paid Groq plan, put its rates here.
+  openai/gpt-oss-120b:
+    input_per_mtok: 0
+    output_per_mtok: 0
+
+server:
+  host: 127.0.0.1
+  port: 8000
+
+data_dir: ./data
